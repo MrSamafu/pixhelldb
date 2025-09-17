@@ -12,6 +12,7 @@ export const login = async (email , password) => {
     const data = await res.json();
     if (res.ok) {
         localStorage.setItem('token', data.token);
+        localStorage.setItem('email', email);
         user.set(data);
     } else {
         throw new Error(data.error);
@@ -20,6 +21,7 @@ export const login = async (email , password) => {
 
 export const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('email');
     user.set(null);
 };
 

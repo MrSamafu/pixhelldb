@@ -1,0 +1,63 @@
+.profile-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 0 1rem;
+}
+
+.profile-card {
+    background: var(--background-secondary);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-card h2 {
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.profile-info {
+    margin-bottom: 2rem;
+}
+
+.info-group {
+    display: flex;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+
+    .info-label {
+        font-weight: bold;
+        width: 120px;
+        color: var(--text-secondary);
+    }
+
+    .info-value {
+        color: var(--text-primary);
+    }
+}
+
+.logout-button {
+    width: 100%;
+    margin-top: 1rem;
+    background-color: var(--danger);
+    border: none;
+    color: white;
+    padding: 0.8rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--danger-hover);
+    }
+
+    i {
+        font-size: 1.2rem;
+    }
+}

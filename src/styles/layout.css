@@ -1,0 +1,74 @@
+/* Styles pour le layout principal */
+
+.header {
+    background: var(--color-bg-alt);
+    box-shadow: var(--shadow);
+    padding-top: 1em;
+    padding-bottom: 1em;
+    position: fixed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-title {
+    text-align: center;
+    font-size: 2em;
+    color: var(--color-primary);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 2px 2px 0 var(--color-accent);
+    margin: 0;
+    transition: font-size 0.3s ease;
+}
+
+.header-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    width: auto;
+    margin-left: 1em;
+    margin-right: 1em;
+    transition: all 0.3s ease;
+}
+
+.header-button span {
+    transition: opacity 0.3s ease;
+}
+
+.header-button i {
+    font-size: 1.2em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 1.5em;
+    }
+    
+    .header-button {
+        padding: 0.7em;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-button span {
+        display: none;
+    }
+
+    .header-button {
+        padding: 0.5em;
+        margin-left: 0.5em;
+        margin-right: 0.5em;
+    }
+
+    .header-button i {
+        font-size: 1.4em;
+        margin: 0;
+    }
+
+    .header-title {
+        font-size: 1.2em;
+    }
+}

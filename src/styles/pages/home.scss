@@ -1,9 +1,71 @@
-@use "../variables.scss" as *;
+/* Styles de la page d'accueil */
 
-.wrap-button {
-    width: 100%;
+.menu-container {
+    min-height: 100vh;
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
+    padding: 2em;
+    padding-top: 6em; /* Espace pour le header fixe */
+}
+
+.menu-grid {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 2em;
+    background: var(--color-bg-alt);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.menu-button {
+    padding: 1.2em;
+    font-size: 1.2em;
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+    border: 3px solid var(--color-accent);
+    transition: all 0.3s ease;
+}
+
+.menu-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Animation des boutons */
+@keyframes menuButtonGlow {
+    0% { box-shadow: 0 0 5px var(--color-primary); }
+    50% { box-shadow: 0 0 15px var(--color-secondary); }
+    100% { box-shadow: 0 0 5px var(--color-primary); }
+}
+
+.menu-button:hover {
+    animation: menuButtonGlow 1.5s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-grid {
+        padding: 1em;
+    }
+    
+    .menu-button {
+        padding: 1em;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-container {
+        padding: 1em;
+        padding-top: 5em;
+    }
+
+    .menu-button {
+        padding: 0.8em;
+        font-size: 0.9em;
+    }
 }
