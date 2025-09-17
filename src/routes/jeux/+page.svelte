@@ -5,8 +5,12 @@
 
     onMount(async () => {
         const token = localStorage.getItem('token');
+        if (!token) {
+            location.href = '/login'; // Redirection si pas de session
+            return;
+        }
         const res = await fetch('http://localhost:3000/jeux', {
-            headers: { 'Authorization': token }
+            headers: { 'Authorization': `Bearer ${token}` }
         });
 
         jeux = await res.json();

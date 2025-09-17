@@ -1,17 +1,15 @@
 <script>
     import "../styles/pages/home.scss";
     import { goto } from '$app/navigation';
-    import { redirect } from '@sveltejs/kit';
+    import { onMount } from 'svelte';
 
-    export function load({ cookies }) {
-        const session = cookies.get("session");
-
-        if (!session) {
-            throw redirect(302, '/login');
+    onMount(async () => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            location.href = '/login'; // Redirection si pas de session
+            return;
         }
-
-        return { session };
-    }
+    });
 
     function navigate(event) {
         const link = event.currentTarget.getAttribute('data-link');
