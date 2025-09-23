@@ -1,4 +1,5 @@
 <script>
+	import { fetchJeux } from '$lib/models/jeux';
     import { onMount } from 'svelte';
 
     let jeux = [];
@@ -9,9 +10,7 @@
             location.href = '/login'; // Redirection si pas de session
             return;
         }
-        const res = await fetch('http://localhost:3000/jeux', {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const res = await fetchJeux();
 
         jeux = await res.json();
     });

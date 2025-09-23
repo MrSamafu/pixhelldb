@@ -30,7 +30,7 @@ export const fetchConsoles = async () => {
         }
 
         const data = await res.json();
-        consoles.set(data);
+        return data;
     } catch (error) {
         consolesError.set(error.message || 'Erreur lors de la récupération des consoles');
         console.error('Erreur lors de la récupération des consoles :', error);

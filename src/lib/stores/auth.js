@@ -26,7 +26,7 @@ export const logout = () => {
 };
 
 export const isLoggedIn = async (email, token) => {
-    const res = await fetch('http://141.95.159.41:3000/utilisateurs/veryToken', {
+    const res = await fetch('http://141.95.159.41:3000/utilisateurs/verifyToken', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, token })

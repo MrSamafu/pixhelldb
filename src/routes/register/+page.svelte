@@ -1,22 +1,22 @@
 <script>
     import { register } from '$lib/stores/register';
 
+    let nom = '';
     let email = '';
-    let password = '';
+    let mot_de_passe = '';
     let confirmPassword = '';
-    let username = '';
     let error = '';
     let isLoading = false;
 
     // Validation des champs
     function validateForm() {
-        if (!email || !password || !confirmPassword || !username) {
+        if (!nom || !email || !mot_de_passe || !confirmPassword) {
             throw new Error('Tous les champs sont requis');
         }
-        if (password !== confirmPassword) {
+        if (mot_de_passe !== confirmPassword) {
             throw new Error('Les mots de passe ne correspondent pas');
         }
-        if (password.length < 6) {
+        if (mot_de_passe.length < 6) {
             throw new Error('Le mot de passe doit contenir au moins 6 caractères');
         }
         if (!email.includes('@')) {
@@ -34,9 +34,9 @@
 
             // Appel à l'API pour l'inscription
             await register({
+                nom,
                 email,
-                password,
-                username
+                mot_de_passe
             });
 
         } catch (err) {
@@ -53,12 +53,12 @@
         
         <form on:submit|preventDefault={handleRegister} class="d-flex flex-column gap-3">
             <div>
-                <label for="username" class="mb-1">Nom d'utilisateur</label>
+                <label for="nom" class="mb-1">Nom/Pseudo</label>
                 <input
                     type="text"
-                    id="username"
-                    bind:value={username}
-                    placeholder="Votre nom d'utilisateur"
+                    id="nom"
+                    bind:value={nom}
+                    placeholder="Votre nom ou pseudo"
                     class="w-100"
                     required
                 />
@@ -77,11 +77,11 @@
             </div>
 
             <div>
-                <label for="password" class="mb-1">Mot de passe</label>
+                <label for="mot_de_passe" class="mb-1">Mot de passe</label>
                 <input
                     type="password"
-                    id="password"
-                    bind:value={password}
+                    id="mot_de_passe"
+                    bind:value={mot_de_passe}
                     placeholder="Minimum 6 caractères"
                     class="w-100"
                     required

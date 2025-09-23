@@ -8,7 +8,7 @@
 	let loginSuccess = false;
 
 	async function handleLogin() {
-		console.log('Login attempt with:', { email, password });
+		error = '';
 		try {
 			await login(email, password);
 			loginSuccess = true;
