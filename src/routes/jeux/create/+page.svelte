@@ -2,16 +2,18 @@
     import { createJeu } from '$lib/models/jeux';
     import { goto } from '$app/navigation';
     import { onMount } from 'svelte';
+    import { user } from '$lib/stores/auth';
 
     let formData = {
-        nom: '',
+        titre: '',
         description: '',
-        annee: new Date().getFullYear(),
+        annee_sortie: new Date().getFullYear(),
         console: '',
         genre: '',
         developpeur: '',
         editeur: '',
-        mode_jeu: ''
+        mode_jeu: '',
+        id_createur: $user?.id || null  // Assigner l'ID de l'utilisateur connecté ou null
     };
     
     let error = '';
@@ -38,7 +40,7 @@
             loading = true;
             error = '';
 
-            if (!formData.nom || !formData.description || !formData.console) {
+            if (!formData.titre || !formData.description || !formData.console) {
                 throw new Error('Veuillez remplir tous les champs obligatoires');
             }
 
@@ -67,7 +69,7 @@
             <input
                 type="text"
                 id="nom"
-                bind:value={formData.nom}
+                bind:value={formData.titre}
                 required
                 placeholder="Ex: Super Mario Bros."
             />
@@ -100,7 +102,7 @@
                 <input
                     type="number"
                     id="annee"
-                    bind:value={formData.annee}
+                    bind:value={formData.annee_sortie}
                     min="1950"
                     max={new Date().getFullYear()}
                 />

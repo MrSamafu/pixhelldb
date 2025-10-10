@@ -29,7 +29,6 @@
     function handleSearch() {
         if (!searchTerm.trim()) {
             filteredConsoles = consoles;
-            console.log(filteredConsoles);
         } else {
             filteredConsoles = consoles.filter(console => 
                 console.nom.toLowerCase().includes(searchTerm.toLowerCase()) ||

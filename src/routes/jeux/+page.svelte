@@ -1,80 +1,251 @@
 <script>
-    import { fetchJeux, addJeuToCollection } from '$lib/models/jeux';
     import { onMount } from 'svelte';
+    import { fetchJeux } from '$lib/models/jeux';
     import { goto } from '$app/navigation';
-    import "../../styles/pages/jeux.scss";
-
+    
     let jeux = [];
-    let error = '';
-    let loading = true;
+    let filteredJeux = [];
+    let searchTerm = '';
+    let isLoading = true;
 
     onMount(async () => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            location.href = '/login';
+            return;
+        }
+        
         try {
-            const fetchedJeux = await fetchJeux();
-            if (fetchedJeux) {
-                jeux = fetchedJeux;
-            }
-        } catch (err) {
-            error = err.message;
+            jeux = await fetchJeux();
+            filteredJeux = jeux;
+        } catch (error) {
+            console.error('Erreur lors du chargement des jeux:', error);
         } finally {
-            loading = false;
+            isLoading = false;
         }
     });
 
-    async function addToCollection(jeuId) {
-        try {
-            await addJeuToCollection(jeuId);
-            // Rafraîchir la liste après ajout
-            const fetchedJeux = await fetchJeux();
-            if (fetchedJeux) {
-                jeux = fetchedJeux;
-            }
-        } catch (err) {
-            error = err.message;
+    // Fonction de recherche
+    function handleSearch() {
+        if (!searchTerm.trim()) {
+            filteredJeux = jeux;
+        } else {
+            filteredJeux = jeux.filter(jeu => 
+                jeu.titre.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                jeu.editeur.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                jeu.description.toLowerCase().includes(searchTerm.toLowerCase())
+            );
         }
     }
 
-    function navigateToCreate() {
-        goto('/jeux/create');
+    // Réaction aux changements de recherche
+    $: if (searchTerm !== undefined) {
+        handleSearch();
     }
 
-    function navigateToGame(id) {
-        goto(`/jeux/${id}`);
+    // Navigation vers les détails d'un jeu
+    function viewJeuDetails(jeuId) {
+        goto(`/jeux/${jeuId}`);
+    }
+
+    // Navigation vers le formulaire de création
+    function createNewJeu() {
+        goto('/jeux/create');
     }
 </script>
 
-<div class="games-container">
-    <h1 class="page-title">🎮 Les Jeux</h1>
-    
-    <div class="action-buttons">
-        <button class="button" on:click={navigateToCreate}>
-            <i class="bi bi-plus-circle"></i>
-            Ajouter un jeu
+<div class="jeux-container">
+    <div class="header">
+        <h1>🎮 Les Jeux</h1>
+        <button class="btn-primary" on:click={createNewJeu}>
+            ➕ Ajouter un jeu
         </button>
     </div>
 
-    {#if loading}
+    <!-- Barre de recherche -->
+    <div class="search-container">
+        <input
+            type="text"
+            bind:value={searchTerm}
+            placeholder="Rechercher par titre, éditeur ou description..."
+            class="search-input"
+        />
+    </div>
+
+    {#if isLoading}
         <div class="loading">Chargement des jeux...</div>
-    {:else if error}
-        <div class="error">{error}</div>
+    {:else if filteredJeux.length === 0}
+        <div class="no-results">
+            {#if searchTerm}
+                Aucun jeu trouvé pour "{searchTerm}"
+            {:else}
+                Aucun jeu disponible
+            {/if}
+        </div>
     {:else}
-        <div class="games-grid">
-            {#each jeux as jeu (jeu.id)}
-                <div class="game-card" on:click={() => navigateToGame(jeu.id)}>
-                    <h2>{jeu.nom}</h2>
-                    <p class="description">{jeu.description}</p>
-                    <div class="game-info">
-                        <span class="console">{jeu.console}</span>
-                        <span class="year">{jeu.annee}</span>
+        <!-- Liste des jeux -->
+        <div class="jeux-grid">
+            {#each filteredJeux as jeu}
+                <div class="jeu-card" on:click={() => viewJeuDetails(jeu.id)}>
+                    <div class="jeu-image">
+                        {#if jeu.image_url}
+                            <img src={jeu.image_url} alt={jeu.titre} />
+                        {:else}
+                            <div class="no-image">🎮</div>
+                        {/if}
                     </div>
-                    <button 
-                        class="add-button" 
-                        on:click|stopPropagation={() => addToCollection(jeu.id)}
-                    >
-                        Ajouter à ma collection
-                    </button>
+                    <div class="jeu-info">
+                        <h3>{jeu.titre}</h3>
+                        <p class="editeur">{jeu.editeur} • {jeu.annee_sortie}</p>
+                        <p class="description">{jeu.description}</p>
+                    </div>
                 </div>
             {/each}
         </div>
     {/if}
 </div>
+
+<style>
+    .jeux-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .header h1 {
+        margin: 0;
+        color: var(--color-primary);
+    }
+
+    .btn-primary {
+        background: var(--color-primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background: var(--color-secondary);
+    }
+
+    .search-container {
+        margin-bottom: 2rem;
+        display: flex;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .loading, .no-results {
+        text-align: center;
+        padding: 3rem;
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .jeux-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .jeu-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .jeu-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .jeu-image {
+        height: 200px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .jeu-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .no-image {
+        font-size: 3rem;
+        color: #ccc;
+    }
+
+    .jeu-info {
+        padding: 1.5rem;
+    }
+
+    .jeu-info h3 {
+        margin: 0 0 0.5rem 0;
+        color: var(--color-primary);
+        font-size: 1.3rem;
+    }
+
+    .editeur {
+        color: var(--color-secondary);
+        font-weight: bold;
+        margin: 0 0 1rem 0;
+        font-size: 0.9rem;
+    }
+
+    .description {
+        color: #666;
+        line-height: 1.5;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+        .jeux-container {
+            padding: 1rem;
+        }
+
+        .header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .jeux-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

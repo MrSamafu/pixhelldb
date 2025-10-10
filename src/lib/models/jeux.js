@@ -19,19 +19,21 @@ export const fetchJeux = async () => {
         console.error('Aucun token trouvé, impossible de récupérer les jeux.');
         return;
     }
+    console.log("Fetching jeux with token:", token);
 
     try {
         const res = await fetch(API_URL, {
             method: 'GET',
             headers: { 'Authorization': `Bearer ${token}` }
         });
+        console.log(res);
 
         if (!res.ok) {
             throw new Error(`Erreur lors de la récupération des jeux : ${res.statusText}`);
         }
 
         const data = await res.json();
-        jeux.set(data);
+        return data;
     } catch (error) {
         jeuxError.set(error.message || 'Erreur lors de la récupération des jeux');
         console.error('Erreur lors de la récupération des jeux :', error);
